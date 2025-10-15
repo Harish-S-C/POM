@@ -1,0 +1,19 @@
+import xlrd
+path = r'D:\Python\page_object_model\external_files\data.xlsx'
+
+
+
+def read_excel_data(path, sheetname):
+    workbook = xlrd.open_workbook(path)  ## book obj
+    worksheet = workbook.sheet_by_name(sheetname)  ## sheet obj
+    rows = worksheet.get_rows()  ## generator obj
+    header = next(rows)
+
+    data_ = {}
+    for ele in rows:
+        print(ele)
+        data_[ele[0].value] = ele[1].value
+
+    print(data_)
+print(read_excel_data(path, 'login'))
+
